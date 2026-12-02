@@ -83,12 +83,12 @@ html {
 /* large screens: scale the whole page up rather than leaving it small in the middle */
 @media (min-width: 1600px) {
   html {
-    font-size: 112.5%;
+    font-size: 106.25%;
   }
 }
 @media (min-width: 2000px) {
   html {
-    font-size: 125%;
+    font-size: 112.5%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -102,7 +102,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
   line-height: 1.62;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
