@@ -1,11 +1,17 @@
 ---
 import { publications, paperUrl } from '../data/publications';
 import { profile } from '../data/profile';
-import { upcomingOrActive } from '../data/conferences';
+import { conferences, upcomingOrActive } from '../data/conferences';
 import { fmtDay } from '../lib/time';
 
 const conf = upcomingOrActive()[0];
-const presented = new Map((conf ? [conf.lead, ...conf.others] : []).map((pr) => [pr.paperId, pr]));
+/** Always pin the NeurIPS presentation trio first (order from conference.yaml). */
+const presentList = conferences[0] ? [conferences[0].lead, ...conferences[0].others] : [];
+const presented = new Map(presentList.map((pr) => [pr.paperId, pr]));
+const presentIdx = (id: string) => {
+  const i = presentList.findIndex((pr) => pr.paperId === id);
+  return i === -1 ? 999 : i;
+};
 
 /** Top AI / ML / NLP venues — red badge */
 const TOP_RE =
@@ -13,9 +19,9 @@ const TOP_RE =
 
 const isTopVenue = (abbr?: string) => Boolean(abbr && TOP_RE.test(abbr));
 
-/** 0 = gold (selected / presenting), 1 = red top venue, 2 = other 2026 */
+/** 0 = papers she's presenting (first), 1 = other top venues, 2 = other 2026 */
 const rank = (p: (typeof publications)[number]) => {
-  if (p.selected || presented.has(p.id)) return 0;
+  if (presented.has(p.id)) return 0;
   if (isTopVenue(p.venueShort)) return 1;
   return 2;
 };
@@ -23,7 +29,10 @@ const rank = (p: (typeof publications)[number]) => {
 /** Site list: top venues + every 2026 paper (incl. arXiv). Older non-top → Scholar. */
 const listed = publications
   .filter((p) => p.year >= 2026 || isTopVenue(p.venueShort))
-  .sort((a, b) => rank(a) - rank(b) || b.year - a.year || a.title.localeCompare(b.title));
+  .sort(
+    (a, b) =>
+      rank(a) - rank(b) || presentIdx(a.id) - presentIdx(b.id) || b.year - a.year || a.title.localeCompare(b.title),
+  );
 
 const counts = new Map<string, number>();
 listed.forEach((p) => p.keywords.forEach((k) => counts.set(k, (counts.get(k) ?? 0) + 1)));
@@ -65,8 +74,7 @@ const isMe = (a: string) => {
       {
         listed.map((p) => {
           const pr = presented.get(p.id);
-          const gold = p.selected || Boolean(pr);
-          const top = !gold && isTopVenue(p.venueShort);
+          const top = isTopVenue(p.venueShort);
           return (
             <li
               class="pub"
@@ -95,7 +103,7 @@ const isMe = (a: string) => {
                 {p.etAl && ', et al.'}
               </p>
               <p class="v">
-                {p.venueShort && <span class:list={['mono abbr', { gold, top }]}>{p.venueShort}</span>}
+                {p.venueShort && <span class:list={['mono abbr', { top }]}>{p.venueShort}</span>}
                 <i>{p.venue}</i>
               </p>
               <p class="mono links">
@@ -374,14 +382,6 @@ const isMe = (a: string) => {
     font-style: normal;
     font-weight: 500;
     vertical-align: 0.08em;
-  }
-  .abbr.gold {
-    color: #fff;
-    background: var(--gold);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    font-size: 0.78rem;
-    padding: 0.12em 0.5em;
   }
   .abbr.top {
     color: #fff;
