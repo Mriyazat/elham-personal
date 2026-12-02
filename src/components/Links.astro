@@ -1,0 +1,126 @@
+---
+import { profile } from '../data/profile';
+
+interface Props {
+  /** Show names next to the icons */
+  labels?: boolean;
+  class?: string;
+}
+const { labels = true, class: cls = '' } = Astro.props;
+
+const items = [
+  { key: 'email', label: 'Email', href: `mailto:${profile.email}`, brand: 'var(--mark)' },
+  { key: 'scholar', label: 'Google Scholar', href: profile.links.scholar, brand: '#4285f4' },
+  { key: 'linkedin', label: 'LinkedIn', href: profile.links.linkedin, brand: '#0a66c2' },
+  { key: 'x', label: 'X', href: profile.links.x, brand: 'var(--ink)' },
+  { key: 'lab', label: profile.lab.name.replace(' Research', ''), href: profile.links.lab, brand: 'var(--teal)' },
+].filter((it) => it.href);
+---
+
+<ul class:list={['links', cls, { labels }]}>
+  {
+    items.map((it) => (
+      <li>
+        <a
+          class:list={['lk', it.key]}
+          href={it.href}
+          target={it.key === 'email' ? undefined : '_blank'}
+          rel={it.key === 'email' ? undefined : 'noopener'}
+          aria-label={labels ? undefined : it.label}
+          title={it.label}
+          style={`--brand: ${it.brand}`}
+        >
+          <span class="ic" aria-hidden="true">
+            {it.key === 'email' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.8 6.5 8.2 6.3 8.2-6.3" />
+              </svg>
+            )}
+            {it.key === 'scholar' && (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5 1 9l11 6.5L21 10.2V16h2V9z" />
+                <path d="M5 12.6v3.9c0 2 3.1 3.9 7 3.9s7-1.9 7-3.9v-3.9l-7 4.1z" />
+              </svg>
+            )}
+            {it.key === 'linkedin' && (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3.4a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM3 9.4h4V21H3zM9.4 9.4h3.8V11h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.6 4.77 6V21h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21h-4z" />
+              </svg>
+            )}
+            {it.key === 'x' && (
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z" />
+              </svg>
+            )}
+            {it.key === 'lab' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <circle cx="6" cy="7" r="2.4" />
+                <circle cx="18" cy="6" r="2.4" />
+                <circle cx="12" cy="17.5" r="2.4" />
+                <path d="M8.3 7.6 15.6 6.4M7.2 9.1l3.6 6.3M16.9 8.2l-3.8 7.2" />
+              </svg>
+            )}
+          </span>
+          {labels && <span class="mono lbl">{it.label}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .links.labels {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .lk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 7px;
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 11%, transparent);
+    transition: background 0.18s, color 0.18s, transform 0.18s;
+  }
+  .ic svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .links:not(.labels) .ic {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .links:not(.labels) .ic svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .lk:hover .ic {
+    background: var(--brand);
+    color: var(--paper);
+    transform: translateY(-1px);
+  }
+  .lk:hover {
+    color: var(--ink);
+  }
+  .lbl {
+    font-size: 0.8rem;
+  }
+</style>
