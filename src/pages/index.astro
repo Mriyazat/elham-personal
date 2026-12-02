@@ -120,26 +120,25 @@ const year = new Date().getFullYear();
         <Publications />
       </section>
 
-      <section class="row sec" id="grants" style={acc('grants')}>
+      <section class="row sec full" id="grants" style={acc('grants')}>
         <h2><span class="mono num">03</span>Grants &amp; awards</h2>
+        <p class="grants-intro">{profile.grantsIntro}</p>
         <ul class="grants">
           {
             profile.grants.map((g) => (
               <li>
-                <span class:list={['mono kind', g.kind]}>{g.label}</span>
-                <span>
-                  {g.program} ·{' '}
-                  <a href={g.url} target="_blank" rel="noopener" title={g.full}>
-                    {g.funder}
+                <p class="g-program">{g.program}</p>
+                <p class="g-meta">
+                  <span class="mono g-role">{g.label}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <a href={g.url} target="_blank" rel="noopener" title={g.full || undefined}>
+                    {g.full ? `${g.funder} (${g.full})` : g.funder}
                   </a>
-                </span>
+                </p>
               </li>
             ))
           }
         </ul>
-        <aside class="note">
-          <p>{profile.grantsIntro}</p>
-        </aside>
       </section>
 
       <section class="row sec full" id="contact" style={acc('contact')}>
@@ -555,42 +554,55 @@ const year = new Date().getFullYear();
     margin-bottom: 0;
   }
 
+  .grants-intro {
+    grid-column: 1 / -1;
+    margin: -0.4rem 0 1.4rem;
+    max-width: 46rem;
+    color: var(--ink-2);
+    font-size: 0.95em;
+    line-height: 1.55;
+  }
   .grants {
+    grid-column: 1 / -1;
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--rule);
   }
   .grants li {
-    display: grid;
-    grid-template-columns: 11.5rem 1fr;
-    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .g-program {
+    margin: 0 0 0.25rem !important;
+    font-size: 1.05em;
+    font-weight: 520;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .g-meta {
+    margin: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    padding: 0.65rem 0;
-    border-top: 1px dotted var(--rule);
+    gap: 0.35rem 0.55rem;
+    font-size: 0.9em;
+    color: var(--ink-2);
   }
-  .grants li:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-  .kind {
-    justify-self: start;
+  .g-role {
+    color: var(--muted);
     font-size: 0.72rem;
-    padding: 0.12rem 0.5rem;
-    border-radius: 3px;
-    color: var(--teal);
-    background: var(--teal-soft);
+    letter-spacing: 0.02em;
   }
-  .kind.award {
-    color: var(--gold-ink);
-    background: var(--gold-soft);
+  .g-meta .sep {
+    color: var(--rule);
   }
-  .kind.project {
-    color: var(--plum);
-    background: var(--plum-soft);
+  .g-meta a {
+    color: var(--ink-2);
+    text-decoration-color: color-mix(in srgb, var(--ink-2) 35%, transparent);
   }
-  .kind.collab {
-    color: var(--indigo);
-    background: var(--indigo-soft);
+  .g-meta a:hover {
+    color: var(--link);
   }
 
   .email {
@@ -743,8 +755,7 @@ const year = new Date().getFullYear();
     .hero-links {
       margin-top: 1.8rem;
     }
-    .positions li,
-    .grants li {
+    .positions li {
       grid-template-columns: 1fr;
       gap: 0.05rem;
     }

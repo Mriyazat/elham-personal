@@ -2,7 +2,7 @@
 # To add one, copy a block (from "- type:" down to "link:") and change the text.
 #
 # type: one of  Award | Principal Investigator | Project grant | With collaborators
-#       (this sets the label and the colour of the card)
+#       (shown as a quiet label under each grant)
 # full_name is optional.
 
 intro: We gratefully acknowledge the support of the funding agencies whose generous contributions made my research possible.
