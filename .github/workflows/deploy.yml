@@ -30,7 +30,7 @@ jobs:
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
-          # Repo variable: `/elham-dolatabadi-site` while served from mriyazat.github.io; delete it once the custom domain is set
+          # Repo variable: `/elham-personal` while served from mriyazat.github.io; delete it once the custom domain is set
           BASE_PATH: ${{ vars.BASE_PATH }}
       - uses: actions/upload-pages-artifact@v3
         with:
