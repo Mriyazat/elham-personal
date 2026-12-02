@@ -1,19 +1,8 @@
-% PUBLICATIONS
+% PUBLICATIONS — selected top venues + all 2026 papers.
+% Full list: Google Scholar. To add: paste BibTeX near the top.
 %
-% To add a paper: on Google Scholar click "Cite" under the paper, then "BibTeX",
-% copy everything and paste it at the top of this file. That's all — the website
-% formats it, sorts it by year and makes the "Cite" button for it.
-%
-% Optional extra lines you can add inside an entry (before the closing brace):
-%   keywords = {LLMs, Mental health},    <- topics for the filter buttons
-%   abbr     = {NeurIPS},                <- short venue badge, e.g. "NeurIPS 2026"
-%   url      = {https://arxiv.org/abs/...},  <- link for the "Paper" button
-%   code     = {https://github.com/...},     <- adds a "Code" button
-%   data     = {https://huggingface.co/...}, <- adds a "Dataset" button
-%   selected = {true},                   <- marks it as a selected paper
-%
-% The word before the first comma (e.g. flame-2026) is the paper's ID. The
-% conference pop-up (conference.yaml) uses it to find the paper.
+% Optional fields: keywords, abbr, url, code, data, selected
+% Paper IDs (before the first comma) are used by conference.yaml.
 
 @inproceedings{flame-2026,
   title    = {Fine-Grained Benchmark Generation for Comprehensive Evaluation of Foundation Models},
@@ -186,6 +175,25 @@
   url      = {https://doi.org/10.2196/68317}
 }
 
+@inproceedings{sphereedit-wacv-2026,
+  title    = {Reliable Compositional Editing with Overlap-Aware Attention in Diffusion Models},
+  author   = {Salamata Konate and Hassan Hamidi and Elham Dolatabadi and Frank Rudzicz and Laleh Seyyed-Kalantari},
+  booktitle= {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year     = {2026},
+  abbr     = {WACV},
+  keywords = {Vision–language models, Generative models},
+  url      = {https://doi.org/10.1109/wacv61042.2026.00780}
+}
+
+@article{mh-quality-eval-2026,
+  title    = {Assessing the Quality of Mental Health Support in LLM Responses through Multi-Attribute Human Evaluation},
+  author   = {Abeer Badawi and Md Tahmid Rahman Laskar and Elahe Rahimi and Sheri Grach and Lindsay Bertrand and others},
+  journal  = {arXiv preprint arXiv:2601.18630},
+  year     = {2026},
+  keywords = {Mental health, LLMs, Evaluation},
+  url      = {https://arxiv.org/abs/2601.18630}
+}
+
 @article{harmful-shifts-2025,
   title    = {Detecting and Remediating Harmful Data Shifts for the Responsible Deployment of Clinical AI Models},
   author   = {Vallijah Subasri and A. Krishnan and A. Kore and A. Dhalla and D. Pandya and B. Wang and D. Malkin and others},
@@ -205,15 +213,6 @@
   abbr     = {ACL},
   keywords = {LLMs, Evaluation, Clinical NLP},
   url      = {https://aclanthology.org/2025.acl-long.1238/}
-}
-
-@article{token-pruning-2025,
-  title    = {Similarity-Aware Token Pruning: Your VLM but Faster},
-  author   = {Ahmadreza Jeddi and Negin Baghbanzadeh and Elham Dolatabadi and Babak Taati},
-  journal  = {arXiv preprint arXiv:2503.11549},
-  year     = {2025},
-  keywords = {Vision–language models, Efficiency},
-  url      = {https://arxiv.org/abs/2503.11549}
 }
 
 @inproceedings{icml-position-mh-2025,
@@ -237,26 +236,6 @@
   url      = {https://aclanthology.org/2025.findings-emnlp.846/}
 }
 
-@inproceedings{sphereedit-wacv-2026,
-  title    = {SphereEdit: Spherical Semantic Editing in Diffusion Models},
-  author   = {Salamata Konate and Hassan Hamidi and Elham Dolatabadi and Frank Rudzicz and Laleh Seyyed-Kalantari},
-  booktitle= {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  year     = {2026},
-  abbr     = {WACV},
-  keywords = {Vision–language models, Generative models},
-  url      = {https://doi.org/10.1109/wacv61042.2026.00780}
-}
-
-@inproceedings{compositional-editing-neurips-2025,
-  title    = {Reliable Compositional Editing with Overlap-Aware Attention in Diffusion Models},
-  author   = {Salamata Konate and Hassan Hamidi and Elham Dolatabadi and Frank Rudzicz and Laleh Seyyed-Kalantari},
-  booktitle= {Advances in Neural Information Processing Systems (NeurIPS) Workshop on Reliable ML from Unreliable Data},
-  year     = {2025},
-  abbr     = {NeurIPS},
-  keywords = {Vision–language models, Generative models},
-  url      = {https://openreview.net/forum?id=g3nuUjiHvm}
-}
-
 @inproceedings{vl-contrastive-med-2025,
   title    = {Benchmarking Vision-Language Contrastive Methods for Medical Representation Learning},
   author   = {Shuvendu Roy and Yasaman Parhizkar and Franklin Ogidi and Vahid Reza Khazaie and Michael Colacci and Ali Etemad and Elham Dolatabadi and Arash Afkanpour},
@@ -269,7 +248,7 @@
 }
 
 @article{tmlr-consistency-2025,
-  title    = {Consistency-Guided Asynchronous Contrastive Tuning for Few-Shot Class-Incremental Tuning of Foundation Models},
+  title    = {Continual Learning of Foundation Model with Limited Labelled Data},
   author   = {Shuvendu Roy and Elham Dolatabadi and Arash Afkanpour and Ali Etemad},
   journal  = {Transactions on Machine Learning Research},
   year     = {2025},
@@ -277,26 +256,6 @@
   keywords = {Foundation models, Representation learning, Few-shot learning},
   url      = {https://openreview.net/forum?id=WfAvMdwiE8},
   code     = {https://github.com/ShuvenduRoy/CoACT-FSCIL}
-}
-
-@inproceedings{continual-fomo-2024,
-  title    = {Continual Learning of Foundation Model with Limited Labelled Data},
-  author   = {Shuvendu Roy and Elham Dolatabadi and Arash Afkanpour and Ali Etemad},
-  booktitle= {Advances in Neural Information Processing Systems (NeurIPS) Workshop on Scalable Continual Learning for Lifelong Foundation Models},
-  year     = {2024},
-  abbr     = {NeurIPS},
-  keywords = {Foundation models, Representation learning, Few-shot learning},
-  url      = {https://openreview.net/forum?id=J88luRxAqN},
-  code     = {https://github.com/ShuvenduRoy/CoACT-FSCIL}
-}
-
-@article{mh-quality-eval-2026,
-  title    = {Assessing the Quality of Mental Health Support in LLM Responses through Multi-Attribute Human Evaluation},
-  author   = {Abeer Badawi and Md Tahmid Rahman Laskar and Elahe Rahimi and Sheri Grach and Lindsay Bertrand and others},
-  journal  = {arXiv preprint arXiv:2601.18630},
-  year     = {2026},
-  keywords = {Mental health, LLMs, Evaluation},
-  url      = {https://arxiv.org/abs/2601.18630}
 }
 
 @inproceedings{med-repr-hq-2025,
@@ -314,7 +273,9 @@
   author   = {A. Kore and E. Abbasi Bavil and Vallijah Subasri and M. Abdalla and B. Fine and Elham Dolatabadi and others},
   journal  = {Nature Communications},
   year     = {2024},
+  abbr     = {Nature},
   keywords = {Data shift, Medical imaging},
+  url      = {https://doi.org/10.1038/s41467-024-46142-w},
   selected = {true}
 }
 
@@ -327,86 +288,4 @@
   keywords = {AI agents, LLMs, Clinical NLP},
   url      = {https://aclanthology.org/2022.emnlp-industry.44/},
   code     = {https://github.com/VectorInstitute/NAA}
-}
-
-@article{fairness-public-health-2024,
-  title    = {Exploring Bias and Prediction Metrics to Characterise the Fairness of Machine Learning for Equity-Centered Public Health Decision-Making: A Narrative Review},
-  author   = {Shaina Raza and A. Shaban-Nejad and Elham Dolatabadi and H. Mamiya},
-  journal  = {IEEE Access},
-  year     = {2024},
-  keywords = {Fairness, Public health, Reviews}
-}
-
-@article{mlhops-2024,
-  title    = {MLHOps: Machine Learning Health Operations},
-  author   = {F. K. Khattak and Vallijah Subasri and A. Krishnan and C. Pou-Prom and S. Akinli-Kocak and others},
-  journal  = {IEEE Access},
-  year     = {2024},
-  keywords = {Clinical deployment, MLOps}
-}
-
-@article{fair-enough-2024,
-  title    = {FAIR Enough: Develop and Assess a FAIR-Compliant Dataset for Large Language Model Training?},
-  author   = {Shaina Raza and S. Ghuge and C. Ding and Elham Dolatabadi and D. Pandya},
-  journal  = {Data Intelligence},
-  year     = {2024},
-  keywords = {Datasets, LLMs}
-}
-
-@article{sdoh-2023,
-  title    = {Discovering Social Determinants of Health from Case Reports Using Natural Language Processing: Algorithmic Development and Validation},
-  author   = {Shaina Raza and Elham Dolatabadi and N. Ondrusek and L. Rosella and B. Schwartz},
-  journal  = {BMC Digital Health},
-  year     = {2023},
-  keywords = {Clinical NLP, Public health, Health equity}
-}
-
-@article{ai-education-2021,
-  title    = {Artificial Intelligence Education Programs for Health Care Professionals: Scoping Review},
-  author   = {R. Charow and T. Jeyakumar and S. Younus and Elham Dolatabadi and M. Salhia and others},
-  journal  = {JMIR Medical Education},
-  year     = {2021},
-  keywords = {AI education, Reviews},
-  selected = {true}
-}
-
-@article{knowledge-transfer-2020,
-  title    = {Evaluating Knowledge Transfer in Neural Network for Medical Images},
-  author   = {S. Akbarian and Laleh Seyyed-Kalantari and F. Khalvati and Elham Dolatabadi},
-  journal  = {arXiv preprint arXiv:2008.13574},
-  year     = {2020},
-  keywords = {Medical imaging, Transfer learning},
-  url      = {https://arxiv.org/abs/2008.13574}
-}
-
-@article{gait-dementia-2020,
-  title    = {Vision-Based Assessment of Gait Features Associated with Falls in People with Dementia},
-  author   = {Sina Mehdizadeh and Elham Dolatabadi and K. D. Ng and A. Mansfield and A. Flint and Babak Taati and others},
-  journal  = {The Journals of Gerontology: Series A},
-  year     = {2020},
-  keywords = {Gait & mobility, Computer vision}
-}
-
-@inproceedings{stroke-pose-2018,
-  title    = {The Toronto Rehab Stroke Pose Dataset to Detect Compensation during Stroke Rehabilitation Therapy},
-  author   = {Elham Dolatabadi and Y. Zhi and B. Ye and G. Lupinacci and Alex Mihailidis and R. Wang and Babak Taati},
-  booktitle= {International Conference on Pervasive Computing Technologies for Healthcare},
-  year     = {2018},
-  keywords = {Datasets, Computer vision, Rehabilitation}
-}
-
-@article{pathological-gait-2017,
-  title    = {An Automated Classification of Pathological Gait Using Unobtrusive Sensing Technology},
-  author   = {Elham Dolatabadi and Babak Taati and Alex Mihailidis},
-  journal  = {IEEE Transactions on Neural Systems and Rehabilitation Engineering},
-  year     = {2017},
-  keywords = {Gait & mobility, Sensing}
-}
-
-@article{kinect-gait-2016,
-  title    = {Concurrent Validity of the Microsoft Kinect for Windows v2 for Measuring Spatiotemporal Gait Parameters},
-  author   = {Elham Dolatabadi and Babak Taati and Alex Mihailidis},
-  journal  = {Medical Engineering & Physics},
-  year     = {2016},
-  keywords = {Gait & mobility, Sensing}
 }
