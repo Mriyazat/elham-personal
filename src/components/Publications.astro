@@ -19,6 +19,10 @@ const isMe = (a: string) => {
   const w = a.toLowerCase().split(/\s+/);
   return w[w.length - 1] === myLast && w[0].replace('.', '')[0] === myFirst[0];
 };
+/** Top venues shown in red + bold, e.g. NeurIPS 2026 */
+const isTopVenue = (abbr: string) =>
+  /^(NeurIPS|ICML|ICLR|CVPR|ICCV|ECCV|ACL|EMNLP|AAAI|MICCAI|CHI|KDD|WWW|Nature|Science|JAMA|NEJM|Lancet)\b/i.test(abbr);
+
 ---
 
 <div class="pubs" data-pubs>
@@ -77,7 +81,9 @@ const isMe = (a: string) => {
                       {p.etAl && ', et al.'}
                     </p>
                     <p class="v">
-                      {p.venueShort && <span class="mono abbr">{p.venueShort}</span>}
+                      {p.venueShort && (
+                        <span class:list={['mono abbr', { top: isTopVenue(p.venueShort) }]}>{p.venueShort}</span>
+                      )}
                       <i>{p.venue}</i>
                     </p>
                     <p class="mono links">
@@ -346,7 +352,16 @@ const isMe = (a: string) => {
     margin-right: 0.55em;
     font-size: 0.72rem;
     font-style: normal;
+    font-weight: 500;
     vertical-align: 0.08em;
+  }
+  .abbr.top {
+    color: #fff;
+    background: var(--mark);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 0.78rem;
+    padding: 0.12em 0.5em;
   }
   .links {
     display: flex;
