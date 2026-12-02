@@ -1,6 +1,6 @@
 ---
 import type { Publication } from '../data/publications';
-import { publications } from '../data/publications';
+import { publications, paperUrl } from '../data/publications';
 import { profile } from '../data/profile';
 import { upcomingOrActive } from '../data/conferences';
 import { fmtDay } from '../lib/time';
@@ -134,7 +134,7 @@ const renderPub = (p: Publication) => {
                       {conf!.name} {conf!.edition} · {pr.city}, poster {pr.poster} · {fmtDay(pr.start, pr.timeZone)}
                     </p>
                   )}
-                  <p class="t">{p.links.paper ? <a href={p.links.paper} target="_blank" rel="noopener">{p.title}</a> : p.title}</p>
+                  <p class="t"><a href={paperUrl(p)} target="_blank" rel="noopener">{p.title}</a></p>
                   <p class="a">
                     {p.authors.map((a, i) => (
                       <>
@@ -191,7 +191,7 @@ const renderPub = (p: Publication) => {
                       {conf!.name} {conf!.edition} · {pr.city}, poster {pr.poster} · {fmtDay(pr.start, pr.timeZone)}
                     </p>
                   )}
-                  <p class="t">{p.links.paper ? <a href={p.links.paper} target="_blank" rel="noopener">{p.title}</a> : p.title}</p>
+                  <p class="t"><a href={paperUrl(p)} target="_blank" rel="noopener">{p.title}</a></p>
                   <p class="a">
                     {p.authors.map((a, i) => (
                       <>
